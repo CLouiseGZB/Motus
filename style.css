@@ -1,0 +1,140 @@
+/* ===== Theme ===== */
+:root{ --bg:#0f1115; --panel:#171a21; --tile:#232837; --border:#2f3650; --text:#e8eaf0; --muted:#9aa4bf; --correct:#2aa36b; --present:#c2a000; --absent:#3a415a; --accent:#7aa2ff; --danger:#ff5d5d; }
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0; font:16px/1.4 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji"; background:var(--bg); color:var(--text); display:flex; justify-content:center}
+.app{width:min(96vw,720px); padding:16px 16px 28px}
+header{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px}
+h1{font-size:clamp(18px,4vw,26px); margin:0; letter-spacing:2px}
+
+/* ===== Controls ===== */
+.controls{display:flex; align-items:center; gap:8px; position:relative}
+button, .btn{background:var(--panel); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:10px 14px; cursor:pointer}
+button:hover{filter:brightness(1.1)}
+.status{min-height:24px; color:var(--muted)}
+.score{margin-left:8px; padding:2px 8px; border:1px solid var(--border); border-radius:999px; background:rgba(122,162,255,.12)}
+
+/* ===== Grid ===== */
+.grid{display:flex; flex-direction:column; gap:8px; margin:12px 0 16px; max-height:60vh; overflow:auto; padding-right:6px}
+.row{display:grid; gap:8px}
+.tile{width:56px; height:56px; border:2px solid var(--border); display:grid; place-items:center; font-weight:700; text-transform:uppercase; background:var(--tile); border-radius:10px; font-size:22px}
+.row[data-active="true"] .tile{border-color:#46507a}
+.tile[data-state="correct"]{background:var(--correct); border-color:var(--correct)}
+.tile[data-state="present"]{background:var(--present); border-color:var(--present)}
+.tile[data-state="absent"]{background:var(--absent); border-color:var(--absent)}
+
+/* flip animation */
+.flip{transform:rotateX(90deg); transition:transform .18s ease}
+.flip.show{transform:rotateX(0)}
+
+/* ===== Keyboard ===== */
+.kbd{user-select:none; display:grid; grid-template-columns:repeat(11,1fr); grid-auto-rows:48px; gap:8px; margin:8px 0}
+.key{background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:10px 6px; text-align:center; font-weight:600; cursor:pointer; display:grid; place-items:center}
+.key.spacer{visibility:hidden; pointer-events:none}
+.key.enter{grid-column:span 2}
+.key.bksp{grid-row:span 2}
+.key[data-state="correct"]{background:var(--correct); border-color:var(--correct)}
+.key[data-state="present"]{background:var(--present); border-color:var(--present)}
+.key[data-state="absent"]{background:var(--absent); border-color:var(--absent)}
+
+/* responsive tiles */
+@media (max-width:520px){ .tile{width:44px; height:44px; font-size:18px} }
+
+/* ===== Overlays ===== */
+.hidden{display:none}
+.win-overlay{position:fixed; inset:0; background:rgba(0,0,0,.6); backdrop-filter:blur(2px); display:flex; align-items:center; justify-content:center; z-index:1000; opacity:0; pointer-events:none; transition:opacity .25s ease}
+.win-overlay.show{opacity:1; pointer-events:auto}
+.win-card{background:var(--panel); border:1px solid var(--border); padding:24px 28px; border-radius:18px; text-align:center; box-shadow:0 10px 40px rgba(0,0,0,.45); transform:scale(.96); transition:transform .25s ease}
+.win-overlay.show .win-card{transform:scale(1)}
+.win-word{display:flex; gap:8px; justify-content:center; margin:6px 0 16px}
+.win-letter,.lose-letter{width:56px; height:56px; border-radius:14px; display:grid; place-items:center; font-weight:800; text-transform:uppercase; font-size:22px; transform:translateY(10px); opacity:0; transition:transform .25s ease, opacity .25s ease}
+.win-letter{background:var(--correct); border:2px solid var(--correct)}
+.lose-letter{background:var(--danger); border:2px solid var(--danger)}
+.win-overlay.show .win-letter,.win-overlay.show .lose-letter{opacity:1; transform:translateY(0)}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:#0b1020}
+
+/* ===== Start menu overlay ===== */
+.start-overlay{position:fixed; inset:0; background:rgba(0,0,0,.6); backdrop-filter:blur(2px); display:flex; align-items:center; justify-content:center; z-index:1200}
+.start-card{background:var(--panel); border:1px solid var(--border); padding:22px; border-radius:18px; width:min(92vw,520px)}
+.start-card h2{margin:0 0 8px}
+.start-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.start-opt{display:flex; flex-direction:column; gap:8px; border:1px solid var(--border); border-radius:12px; padding:12px}
+.start-opt header{font-weight:700}
+.start-opt .row{display:flex; gap:8px; align-items:center}
+
+/* Toujours cacher quand .hidden est présent */
+.win-overlay.hidden,.start-overlay.hidden{display:none!important;opacity:0;pointer-events:none}
+
+/* ===== Layout avec sidebar ===== */
+.layout{
+  display:grid;
+  grid-template-columns: 1fr 240px;
+  gap:16px;
+}
+
+/* zone de jeu (gauche) */
+.play{ display:flex; flex-direction:column }
+
+/* sidebar historique (droite) */
+.history{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px;
+  max-height:70vh;
+  overflow:auto;
+}
+.history h3{
+  margin:4px 0 8px;
+  font-size:14px;
+  color:var(--muted);
+  letter-spacing:.3px;
+}
+.history-list{
+  margin:0; padding-left:20px;
+}
+.history-list li{
+  margin:6px 0;
+  line-height:1.3;
+}
+.history-list .word{
+  font-weight:700;
+}
+.history-list .meta{
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* Mobile : on masque la sidebar pour laisser la place à la grille */
+@media (max-width: 820px){
+  .layout{
+    grid-template-columns: 1fr;
+  }
+  .history{
+    display:none !important;
+  }
+}
+
+/* ===== Confettis & bouton ===== */
+.confetti-btn{
+  width:40px; height:40px; border-radius:999px;
+  display:grid; place-items:center;
+  border:1px solid var(--border);
+  background:linear-gradient(180deg, #22283a, #1b2030);
+  cursor:pointer; font-size:18px;
+  transition:transform .12s ease, filter .15s ease;
+}
+.confetti-btn:hover{ filter:brightness(1.2); transform:translateY(-1px); }
+.confetti-btn.celebrate{
+  animation: pulse .9s ease-in-out 3;
+}
+@keyframes pulse{
+  0%{ box-shadow:0 0 0 0 rgba(122,162,255,.35) }
+  70%{ box-shadow:0 0 0 12px rgba(122,162,255,0) }
+  100%{ box-shadow:0 0 0 0 rgba(122,162,255,0) }
+}
+
+/* Le canvas des confettis recouvre l’écran mais n’empêche pas les clics */
+.confetti-canvas{
+  position:fixed; inset:0; pointer-events:none; z-index:1500;
+}

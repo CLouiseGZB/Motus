@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Motus</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app" role="application" aria-label="Motus – jeu de lettres">
+    <header>
+      <h1>Motus</h1>
+      <div class="controls">
+        <label>Longueur
+          <select id="len">
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5" selected>5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+          </select>
+        </label>
+        <button id="menuBtn">Menu</button>
+        <button id="new">Rejouer</button>
+      </div>
+    </header>
+
+    <div id="stats" class="status" aria-live="polite"></div>
+
+    <main class="layout">
+  <section class="play">
+    <section id="grid" class="grid" aria-label="Grille" aria-live="polite"></section>
+    <div id="toast" class="status" role="status" aria-live="polite"></div>
+    <section class="kbd" aria-label="Clavier virtuel"></section>
+  </section>
+
+  <!-- Historique CTM -->
+  <aside id="history" class="history hidden" aria-live="polite" aria-label="Historique des mots trouvés">
+    <ol id="history-list" class="history-list"></ol>
+  </aside>
+</main>
+
+
+    <!-- Menu de démarrage -->
+    <div id="start" class="start-overlay hidden" aria-hidden="true">
+      <div class="start-card" role="dialog" aria-modal="true" aria-label="Choix du mode">
+        <h2>Choisis un mode</h2>
+        <div class="start-grid">
+          <!-- Mode normal -->
+          <div class="start-opt">
+            <header>Mode normal</header>
+            <label>Nombre de lettres
+              <select id="len-start">
+                <option value="3" selected>3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+              </select>
+            </label>
+            <p>Un mot à la fois, pas de chrono.</p>
+            <button id="start-normal" class="btn">Commencer</button>
+          </div>
+
+          <!-- Contre-la-montre -->
+          <div class="start-opt">
+            <header>Contre-la-montre</header>
+            <label>Nombre de lettres
+              <select id="len-start-ctm">
+                <option value="3" selected>3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+              </select>
+            </label>
+            <div class="row"><label><input type="radio" name="ctm" value="up" checked> Chrono libre</label></div>
+            <div class="row"><label><input type="radio" name="ctm" value="30000"> 30 secondes</label></div>
+            <div class="row"><label><input type="radio" name="ctm" value="60000"> 60 secondes</label></div>
+            <div class="row"><label><input type="radio" name="ctm" value="90000"> 90 secondes</label></div>
+            <div class="row"><label><input type="radio" name="ctm" value="120000"> 120 secondes</label></div>
+            <button id="start-ctm" class="btn primary">Lancer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Overlay commun (win/lose) -->
+    <div id="overlay" class="win-overlay hidden" aria-hidden="true">
+      <div class="win-card" role="dialog" aria-modal="true" aria-label="Résultat">
+        <h2 style="margin:0 0 8px">Bravo !</h2>
+        <div id="win-word" class="win-word" aria-live="polite"></div>
+        <div id="win-stats" class="status" style="margin-bottom:12px"></div>
+        <button id="replayBtn" class="btn primary">Rejouer</button>
+      </div>
+    </div>
+
+    <footer style="margin-top:14px; color:var(--muted)">
+      <small>Astuce : utilisez votre clavier physique. Entrée = Valider, Retour = Effacer.</small>
+    </footer>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
